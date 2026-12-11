@@ -1,0 +1,45 @@
+### LLaMA-Factory LoRA Cold-Start SFT Config for Qwen3-4B (1 x A800 80GB)
+### Usage on AutoDL:
+###   llamafactory-cli train scripts/sft_qwen3_4b_lora.yaml
+
+### Model
+model_name_or_path: Qwen/Qwen3-4B
+trust_remote_code: true
+
+### Method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target: all
+
+### Dataset (ONLY compute loss on the final assistant turn!)
+dataset_dir: outputs/sft_hmc_qwen4max
+dataset: pb_grpo_sft_32k
+template: qwen3
+cutoff_len: 32768
+mask_history: true
+overwrite_cache: true
+preprocessing_num_workers: 8
+
+### Output & Checkpointing (save every epoch to pick best on HMC-Val)
+output_dir: checkpoints/qwen3_4b_sft_lora
+logging_steps: 10
+save_strategy: epoch
+plot_loss: true
+overwrite_output_dir: true
+
+### Train Hyperparameters (BF16 + FlashAttention-2)
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 1.0e-4
+num_train_epochs: 2.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+flash_attn: fa2
+enable_liger_kernel: true
+gradient_checkpointing: true
+ddp_timeout: 180000000

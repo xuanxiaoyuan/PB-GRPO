@@ -1,0 +1,12 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+checkpoints/
+data/hmc/edf/
+data/hmc/answer_keys/
+data/hmc/private_scoring/
+outputs/
+tools/*.tar.gz
